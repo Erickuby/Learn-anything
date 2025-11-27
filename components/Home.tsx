@@ -81,7 +81,7 @@ const Home = () => {
                         />
                         <button
                             type="submit"
-                            className="mr-2 px-8 py-3 bg-primary text-black font-bold rounded-lg hover:bg-primaryDim transition-all transform hover:scale-105 active:scale-95 flex items-center gap-2"
+                            className="mr-2 px-8 py-3 bg-gradient-to-r from-primary to-amber-500 text-white font-bold rounded-lg hover:to-amber-400 transition-all transform hover:scale-105 active:scale-95 flex items-center gap-2 shadow-[0_0_20px_rgba(255,215,0,0.3)] hover:shadow-[0_0_30px_rgba(255,215,0,0.5)]"
                         >
                             Generate <ArrowRight size={18} />
                         </button>

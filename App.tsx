@@ -13,28 +13,28 @@ const App = () => {
   const { selectedTopicId, currentView } = useStore();
 
   return (
-    <div className="w-screen h-screen bg-slate-950 text-slate-200 overflow-hidden relative font-sans">
-      
+    <div className="w-screen h-screen bg-background text-textMain overflow-hidden relative font-sans selection:bg-primary/30 selection:text-primary">
+
       {currentView === 'course-view' ? (
         <CourseView />
       ) : (
         <>
           <Header />
-          
+
           <main className="w-full h-full relative">
             {currentView === 'home' && <Home />}
-            
+
             {currentView === 'graph' && (
               <div className="w-full h-full pt-16">
-                 <ReactFlowProvider>
-                    <GraphView />
-                 </ReactFlowProvider>
-                 <AnimatePresence>
-                    {selectedTopicId && <Sidebar />}
-                 </AnimatePresence>
+                <ReactFlowProvider>
+                  <GraphView />
+                </ReactFlowProvider>
+                <AnimatePresence>
+                  {selectedTopicId && <Sidebar />}
+                </AnimatePresence>
               </div>
             )}
-            
+
             {currentView === 'course-wizard' && <CourseWizard />}
           </main>
         </>
@@ -42,7 +42,7 @@ const App = () => {
 
       {/* Global Gradient Overlay for Aesthetics (only on home/graph) */}
       {(currentView === 'home' || currentView === 'graph') && (
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent z-0" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent z-0" />
       )}
     </div>
   );

@@ -41,12 +41,12 @@ const getLayoutedElements = (nodes: Node[], edges: Edge[]) => {
     const nodeWithPosition = dagreGraph.node(node.id);
     // Ensure position exists (defensive coding)
     if (nodeWithPosition) {
-        node.position = {
-            x: nodeWithPosition.x - NODE_WIDTH / 2,
-            y: nodeWithPosition.y - NODE_HEIGHT / 2,
-        };
+      node.position = {
+        x: nodeWithPosition.x - NODE_WIDTH / 2,
+        y: nodeWithPosition.y - NODE_HEIGHT / 2,
+      };
     } else {
-        node.position = { x: 0, y: 0 };
+      node.position = { x: 0, y: 0 };
     }
   });
 
@@ -87,14 +87,14 @@ const GraphView: React.FC = () => {
     });
 
     try {
-        const layouted = getLayoutedElements(initialNodes, initialEdges);
-        setNodes(layouted.nodes);
-        setEdges(layouted.edges);
+      const layouted = getLayoutedElements(initialNodes, initialEdges);
+      setNodes(layouted.nodes);
+      setEdges(layouted.edges);
     } catch (e) {
-        console.error("Layout calculation failed", e);
-        // Fallback to basic positioning
-        setNodes(initialNodes.map((n, i) => ({ ...n, position: { x: i * 100, y: i * 50 } })));
-        setEdges(initialEdges);
+      console.error("Layout calculation failed", e);
+      // Fallback to basic positioning
+      setNodes(initialNodes.map((n, i) => ({ ...n, position: { x: i * 100, y: i * 50 } })));
+      setEdges(initialEdges);
     }
   }, [topics, setNodes, setEdges]);
 
@@ -126,27 +126,31 @@ const GraphView: React.FC = () => {
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         onNodeClick={onNodeClick}
-        onPaneClick={onPaneClick}
         nodeTypes={nodeTypes}
         connectionLineType={ConnectionLineType.SmoothStep}
         fitView
+        className="bg-background"
         minZoom={0.1}
-        maxZoom={1.5}
-        defaultEdgeOptions={{ type: 'smoothstep' }}
+        maxZoom={4}
+        defaultEdgeOptions={{
+          type: 'smoothstep',
+          animated: true,
+          style: { stroke: '#333', strokeWidth: 2 },
+        }}
         selectionMode={SelectionMode.Partial}
         proOptions={{ hideAttribution: true }}
       >
-        <Background color="#334155" gap={24} size={1} />
-        <Controls className="!bg-slate-800 !border-slate-700 shadow-xl" />
-        <MiniMap 
-            nodeColor={(n) => {
-                if (n.data.category === 'technology') return '#3b82f6';
-                if (n.data.category === 'science') return '#22c55e';
-                if (n.data.category === 'design') return '#a855f7';
-                return '#cbd5e1';
-            }}
-            className="!bg-slate-900 !border-slate-800" 
-            maskColor="rgba(15, 23, 42, 0.6)"
+        <Background color="#222" gap={20} size={1} />
+        <Controls className="!bg-surface !border-white/10 !fill-textMuted [&>button]:!border-b-white/5 hover:[&>button]:!bg-white/5" />
+        <MiniMap
+          nodeColor={(n) => {
+            if (n.data.category === 'technology') return '#3b82f6';
+            if (n.data.category === 'science') return '#22c55e';
+            if (n.data.category === 'design') return '#a855f7';
+            return '#cbd5e1';
+          }}
+          className="!bg-slate-900 !border-slate-800"
+          maskColor="rgba(15, 23, 42, 0.6)"
         />
       </ReactFlow>
     </div>
